@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>特集：スタンダップコメディ政治疑問大放談 Vol.1「行政と私たち」— 清水宏 × 周防正行</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet tokens */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts: Japanese family listed first, paired with Broadsheet Latin voices */
+      --font-headline: 'Noto Serif JP', 'Bitter', serif;
+      --font-body: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans JP', 'Source Sans 3', sans-serif;
+      --font-num: 'Bitter', 'Noto Serif JP', serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale adjusted for Japanese density */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.32;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Treatment 1: Masthead rules */
+    .masthead-wrap {
+      padding-top: var(--space-sm);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
+    .masthead-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .byline-strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Navigation index under masthead */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      align-items: center;
+    }
+    .toc-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .toc-btn:hover {
+      color: var(--primary);
+    }
+    .toc-btn.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Treatment 3: Column hairlines for Key Figures & columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .fig-value {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    /* Treatment 4: Section top rule and claret label */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    /* Treatment 5: Bare teal tags (only on --background!) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    /* Inside filled panels, switch tag color to primary or ink */
+    .panel-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Editorial layout splits */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+    .split-editorial > .col-main {
+      padding-right: var(--space-xl);
+    }
+    .split-editorial > .col-side {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+    .split-equal > :first-child {
+      padding-right: var(--space-xl);
+    }
+    .split-equal > :last-child {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.45rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Rare filled newsprint panel (aside / interactive box) */
+    .newsprint-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .newsprint-panel-strong {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+    }
+
+    /* Buttons (square, no shadows) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-tab {
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      text-align: left;
+      justify-content: flex-start;
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.is-selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Interactive Section 1: Timeline Arc */
+    .arc-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-lg);
+    }
+    .arc-step-btn {
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .arc-step-btn:first-child {
+      border-left: 0;
+    }
+    .arc-step-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .arc-step-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+    }
+    .arc-time {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .arc-part {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .arc-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .arc-detail-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+    .arc-bridge {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Interactive Section 2: 4 Administrative Cases */
+    .case-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-selector-btn {
+      width: 100%;
+      padding: var(--space-md);
+      min-height: 44px;
+      border: 0;
+      border-top: var(--rule-column);
+      border-left: 3px solid transparent;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .case-selector-btn:last-child {
+      border-bottom: var(--rule-column);
+    }
+    .case-selector-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .case-selector-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-left-color: var(--primary);
+    }
+    .case-num {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .case-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .case-detail-panel {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+    }
+    .case-meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+    .case-quote-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+    }
+
+    /* Broadsheet Table */
+    .broadsheet-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      margin-block: var(--space-md);
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .num-cell {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Section 4 SVG Chart container */
+    .chart-figure {
+      margin: var(--space-lg) 0;
+      padding-block: var(--space-md);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1875rem;
+      margin-bottom: var(--space-xs);
+    }
+    .chart-standfirst {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .chart-svg-wrap {
+      width: 100%;
+      min-height: 185px;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Section 4 Paradigm switcher */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Section 5 Retrial Law 3 Flaws */
+    .flaw-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-lg);
+    }
+    .flaw-col {
+      padding: var(--space-lg) var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .flaw-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .flaw-col:last-child {
+      padding-right: 0;
+    }
+    .flaw-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+
+    /* Section 6 Interactive Dilemma */
+    .dilemma-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .dilemma-btn {
+      padding: var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dilemma-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .dilemma-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .dilemma-result {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-ink);
+    }
+
+    /* Action list & Footer */
+    .action-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .action-list li {
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .action-list li:last-child {
+      border-bottom: 0;
+    }
+    .action-num {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .footer-colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for component density */
+    .case-container { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .case-meta-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .arc-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .arc-step-btn:nth-child(4) {
+        border-left: 0;
+      }
+      .arc-step-btn:nth-child(n+4) {
+        border-top: var(--rule-column);
+      }
+      .split-editorial,
+      .split-equal,
+      .arc-detail-box,
+      .flaw-card-grid,
+      .footer-colophon {
+        grid-template-columns: 1fr;
+      }
+      .split-editorial > .col-main,
+      .split-equal > :first-child {
+        padding-right: 0;
+        padding-bottom: var(--space-lg);
+      }
+      .split-editorial > .col-side,
+      .split-equal > :last-child,
+      .case-detail-panel,
+      .arc-bridge,
+      .flaw-col {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-lg);
+      }
+      .flaw-col:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .arc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .arc-step-btn {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .arc-step-btn:nth-child(even) {
+        border-left: var(--rule-column);
+      }
+      .arc-step-btn:nth-child(1),
+      .arc-step-btn:nth-child(2) {
+        border-top: 0;
+      }
+      .dilemma-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span>特別特集｜スタンダップコメディ政治疑問大放談 VOL.1</span>
+        <div class="masthead-meta-group">
+          <span>2026年12月11日（金）19:00–21:14</span>
+          <span>テーマ：行政と私たち</span>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <span class="kicker">公演全記録＆構造解説｜第1部 清水宏ソロ（48分）＋ 第2部 周防正行対談（80分）</span>
+        <h1>「誰も全体を知らない」行政の壁と、裁判官すら見られない証拠——笑いから問う権力の正体</h1>
+        <p class="standfirst">
+          コメディアン・清水宏が立ち上げた新シリーズ『スタンダップコメディ政治疑問大放談 Vol.1』。前半の一人喋りで浮かび上がった“顔のないお上”の構造は、後半のゲスト・映画監督の周防正行氏との対談で、日本の刑事司法と再審法をめぐる「責任なきシステム」へと接続された。全128分の議論を、講演の文脈に沿って読み解く。
+        </p>
+        <div class="byline-row">
+          <span><strong class="byline-strong">出演・構成</strong>：清水宏（コメディアン／合同会社清水宏・まちかどプロジェクト）</span>
+          <span><strong class="byline-strong">特別ゲスト</strong>：周防正行（映画監督／『それでも僕はやってない』）</span>
+          <span><strong class="byline-strong">構成形式</strong>：第1部 19:00–19:48 ／ 10分休憩 ／ 第2部 19:54–21:14</span>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="特集目次">
+        <a class="toc-btn is-active" href="#sec-arc" data-nav="sec-arc">01 講演全体の流れ</a>
+        <a class="toc-btn" href="#sec-part1" data-nav="sec-part1">02 第1部：清水宏と「お上」</a>
+        <a class="toc-btn" href="#sec-bridge" data-nav="sec-bridge">03 後半への接続</a>
+        <a class="toc-btn" href="#sec-part2" data-nav="sec-part2">04 第2部：刑事司法の構造</a>
+        <a class="toc-btn" href="#sec-retrial" data-nav="sec-retrial">05 再審法と3つの壁</a>
+        <a class="toc-btn" href="#sec-action" data-nav="sec-action">06 私たちにできること</a>
+      </nav>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="本特集の重要数値">
+      <div class="columns">
+        <div>
+          <span class="fig-label">公演総時間（2部構成）</span>
+          <div class="fig-value">128分</div>
+          <div class="fig-delta">第1部48分 ＋ 休憩 ＋ 第2部80分</div>
+        </div>
+        <div>
+          <span class="fig-label">日本の刑事裁判の有罪率</span>
+          <div class="fig-value">99.9%</div>
+          <div class="fig-delta">勝てる事件だけを起訴する構造</div>
+        </div>
+        <div>
+          <span class="fig-label">公判前整理手続の適用割合</span>
+          <div class="fig-value">約3%</div>
+          <div class="fig-delta">9割以上は検察官の裁量に依存</div>
+        </div>
+        <div>
+          <span class="fig-label">再審法改正・法制審の専門研究者</span>
+          <div class="fig-value">0人</div>
+          <div class="fig-delta">誤判・再審論文の専門家が不在</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: EVENT ARC & INTERACTIVE TIMELINE -->
+    <section id="sec-arc" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">01｜全体構成と文脈の補助線</span>
+        <h2>「笑って考える」第1部が、なぜ「冤罪と再審法」の第2部へ直結したのか</h2>
+        <p class="section-deck">
+          本公演は単発のトークではなく、前半で「身近な行政の不条理」を笑いとともに体感し、10分間の休憩を挟んで後半で「国家権力の最も硬い核（検察・裁判所・法務省）」に切り込む二段構えで構成された。下のタイムラインから各場面を選ぶと、両部のつながりが確認できる。
+        </p>
+      </div>
+
+      <div class="arc-grid" role="group" aria-label="講演タイムライン選択">
+        <button type="button" class="arc-step-btn" data-arc="0" aria-pressed="true" onclick="selectArc(0)">
+          <span class="arc-time">19:00</span>
+          <span class="arc-part">第1部｜導入</span>
+          <span class="arc-title">「行政」という言葉との出会い</span>
+        </button>
+        <button type="button" class="arc-step-btn" data-arc="1" aria-pressed="false" onclick="selectArc(1)">
+          <span class="arc-time">19:05</span>
+          <span class="arc-part">第1部｜マイナンバー</span>
+          <span class="arc-title">取引先から迫られる外堀戦術</span>
+        </button>
+        <button type="button" class="arc-step-btn" data-arc="2" aria-pressed="false" onclick="selectArc(2)">
+          <span class="arc-time">19:16</span>
+          <span class="arc-part">第1部｜万博・自治体</span>
+          <span class="arc-title">「誰も全貌を知らない」幽霊船</span>
+        </button>
+        <button type="button" class="arc-step-btn" data-arc="3" aria-pressed="false" onclick="selectArc(3)">
+          <span class="arc-time">19:54</span>
+          <span class="arc-part">第2部｜周防監督登場</span>
+          <span class="arc-title">「役人の数の数え方」への応答</span>
+        </button>
+        <button type="button" class="arc-step-btn" data-arc="4" aria-pressed="false" onclick="selectArc(4)">
+          <span class="arc-time">20:10</span>
+          <span class="arc-part">第2部｜刑事裁判</span>
+          <span class="arc-title">証拠開示と「内輪の裁判」</span>
+        </button>
+        <button type="button" class="arc-step-btn" data-arc="5" aria-pressed="false" onclick="selectArc(5)">
+          <span class="arc-time">20:30</span>
+          <span class="arc-part">第2部｜再審法・市民</span>
+          <span class="arc-title">確定判決神話と私たちの一手</span>
+        </button>
+      </div>
+
+      <div class="arc-detail-box" id="arc-detail-box">
+        <div>
+          <span class="tag" id="arc-detail-tag">第1部 19:00〜19:05</span>
+          <h3 id="arc-detail-heading" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">日常では使わない「行政」という言葉が立ち現れる瞬間</h3>
+          <p id="arc-detail-body">
+            中華料理屋で酒を飲みながら「政治が」とは言うが、「行政は」とは言わない。何かがおかしいと思って抗議に出向いたとき、目の前に立ちはだかる壁として初めて「行政」という言葉が生まれる——。清水は三権分立における立法（国会）・司法（裁判所）に比べ、憲法上の記述が少なく「その他いろいろ」として強大な力を持つ行政の輪郭を描き出した。
+          </p>
+        </div>
+        <div class="arc-bridge">
+          <span class="section-label">前後半の文脈リンク</span>
+          <p id="arc-detail-link" style="font-size: 0.95rem;">
+            ここで提示された「立法でも司法でもない巨大な行政権力」という視点は、後半で周防監督が明かす「検察庁もまた司法ではなく行政機関（法務省所管の国家公務員）である」という指摘と直結する。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PART 1 SHIMIZU HIROSHI -->
+    <section id="sec-part1" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">02｜第1部 19:00–19:48（48分間）清水宏ソロ・スタンダップコメディ</span>
+        <h2>「お上」の現場を歩いて見えた、責任者なきシステムの正体</h2>
+        <p class="section-deck">
+          「僕はすぐには監督を出さないよ。俺を通って行っていただかないと」。周防監督目当ての観客を笑わせながら、清水は自身の実体験——劇団結婚からマイナンバー手続き、県の文化事業、大阪万博取材、杉並区役所での窓口交渉まで——を通じて、日本の行政が動くメカニズムと停滞する理由を解剖した。
+        </p>
+      </div>
+
+      <div class="split-editorial">
+        <div class="col-main">
+          <p>
+            清水の語りの核にあるのは、<strong>「行政の現場には悪意の黒幕がいるわけではないのに、システムそのものが誰も責任を取らない構造になっている」</strong>という実体験だ。
+          </p>
+          <p>
+            三権分立において国会（立法）や裁判所（司法）に比べ、行政は省庁から区役所まで生活のあらゆる接点に広がる「総務のような何でも屋」であり、同時に強い実権を握る。組織のトップには官僚として規則を守ってきた人ではなく、個人的な野心や「何かを成し遂げたい欲」を持った人物が外から現れて牛耳ることがある。一方で現場の職員たちは、すでに決まったレールの上で「仕組みを守ること」に徹している。
+          </p>
+          <blockquote class="pull-quote">
+            「行政っていうのは完全に敵対する存在だとは今は思っていない。良くも悪くも、人間が人間を動かしている場所なんだ。それだけに難しさと、希望の両方がある」
+            <cite>—— 清水宏（第1部終盤のまとめより）</cite>
+          </blockquote>
+          <p>
+            さらに清水は、地元・杉並区の議会で起きた定数削減案の顛末にも触れた。「AIがあるから議員を減らせる」とSNSに書く議員に対し、「だったら真っ先に不要になるのはお前だろ」と毒を吐きつつ、福祉や独居高齢者の見守りなど「人間が足を運ばなければならない仕事」が区役所には山積している現実を突きつけた。
+          </p>
+        </div>
+
+        <aside class="col-side case-container">
+          <span class="section-label">実録・4つの行政現場ケーススタディ</span>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            第1部で清水が語った4つの現場をクリックして切り替え、それぞれの「動かない理由」と「突破口」を比較する。
+          </p>
+
+          <div class="case-selector-list" role="group" aria-label="行政の現場ケース選択">
+            <button type="button" class="case-selector-btn" data-case="0" aria-pressed="true" onclick="selectCase(0)">
+              <span class="case-num">CASE 01｜国・マイナンバー制度</span>
+              <span class="case-name">取引先から迫られる「外堀」と無言の抵抗</span>
+            </button>
+            <button type="button" class="case-selector-btn" data-case="1" aria-pressed="false" onclick="selectCase(1)">
+              <span class="case-num">CASE 02｜神奈川県「マグカルナイト」</span>
+              <span class="case-name">3ヶ月間何も決まらない「うーん」会議</span>
+            </button>
+            <button type="button" class="case-selector-btn" data-case="2" aria-pressed="false" onclick="selectCase(2)">
+              <span class="case-num">CASE 03｜大阪市・府（万博・IR）</span>
+              <span class="case-name">誰もキャプテンがいない幽霊船</span>
+            </button>
+            <button type="button" class="case-selector-btn" data-case="3" aria-pressed="false" onclick="selectCase(3)">
+              <span class="case-num">CASE 04｜杉並区役所・介護相談員</span>
+              <span class="case-name">「選挙に行って納得の仕組みを」誠実な職員の告白</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Case Detail Panel below or integrated cleanly -->
+      <div class="newsprint-panel" id="case-detail-wrap" style="margin-top: var(--space-lg);">
+        <span class="panel-tag" id="case-detail-tag">CASE 01｜国・マイナンバー制度</span>
+        <h3 id="case-detail-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">政府は直接言わない。「ギャラが払えない」は仕事先からやって来る</h3>
+        <p id="case-detail-summary">
+          「マイナンバーなんかにやすやすと入ってたまるか」と劇団の意地を張っていた清水のもとに、ある日大手芸能事務所やテレビ局から通告が届く。「申し訳ないが、マイナンバーに入っていただけなければギャラが払えない」。お上から直接命令せず、民間・取引先に言わせる巧妙な包囲網に屈し、妻と2人で区役所へ向かう。窓口の職員に迷惑をかけないよう、名前を呼ばれても声を出さず“無音で返事をする”のが精一杯の抗議だった。
+        </p>
+        <div class="case-meta-grid">
+          <div>
+            <span class="fig-label">観測された権力の構造</span>
+            <p id="case-detail-mechanism" style="font-size: 0.9375rem;">
+              国が直接強制するのではなく、発注元・支払元（大手メディアや芸能プロダクション）を通じて事実上の義務化を迫る「間接的同調圧力」。
+            </p>
+          </div>
+          <div>
+            <span class="fig-label">第2部への伏線</span>
+            <p id="case-detail-hook" style="font-size: 0.9375rem;">
+              この話題を受け、第2部冒頭で周防監督が「マイナンバーとマイナンバーカードは別物」と法制度の正確な前提を補足することになる。
+            </p>
+          </div>
+        </div>
+        <div class="case-quote-box">
+          <p id="case-detail-quote" style="font-size: 0.95rem; font-weight: 600;">
+            「上から来ないのよ。『入りなさい』というのはお得意先から来るんです。自分から言わないで誰かに言わす——これが日本の行政のやり口なんです」
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: THE BRIDGE -->
+    <section id="sec-bridge" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">03｜10分休憩を経て第2部冒頭（19:54〜20:00）</span>
+        <h2>周防正行監督が即座に反応した「2つの論点」——カードと“数の数え方”</h2>
+        <p class="section-deck">
+          第2部の舞台に上がった周防監督は、本題の冤罪問題に入る前に「清水さんの話でどうしても反応しておきたいことが2点ある」と切り出した。このやり取りが、第1部の市井の実感と第2部の制度改革論を一本の線で結んだ。
+        </p>
+      </div>
+
+      <div class="split-equal">
+        <div>
+          <span class="tag">応答 1｜制度の正確な見極め</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">拒否できるのは「ナンバー」ではなく「カード」</h3>
+          <p>
+            周防監督はまず、マイナンバーは日本に住民票がある一人ひとりに嫌も応もなく既に振り分けられている番号であり、取得するかどうかを選べるのは「マイナンバーカード」の側だと整理した。
+          </p>
+          <p>
+            その上で監督自身はカードを所持しておらず、病院の窓口でも毎回「ゆえあってカードは所持しておりません」と伝えているという。「行政のシステムは本当に細かいところまで追いかけてくる」と、清水の感じた緊張感に深く頷いた。
+          </p>
+        </div>
+
+        <div>
+          <span class="tag">応答 2｜役所の会議で勝つ技術</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">村木厚子氏に教わった「お役人のノート」の法則</h3>
+          <p>
+            清水が第1部で語った杉並区役所職員の言葉——「1人の意見では動けないが、多くの人が来れば空気は変わる」。周防監督はこれを、法務省・法制審議会の特別部会で体験した実話で裏付けた。
+          </p>
+          <p>
+            同席した村木厚子氏から監督が受けた助言はこうだった。「自分の前に同じ意見の人がいたら、必ず『誰々さんの意見に私も賛成です。その上で…』と発言してください。<strong>役人はノートで賛同者の数を数えています</strong>」。中間取りまとめに意見が載るかどうかは複数の声があるかで決まる。20〜30人の会議で、5人の一般有識者がまとまって意見書を出したことで勝ち取ったのが、取り調べ録音・録画の「3年後の見直し」規定だった。
+          </p>
+          <p style="font-weight: 700; color: var(--primary);">
+            「だから署名に意味があるんです。『私ひとりが書いても』と思わずに参加してほしい」
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PART 2 CRIMINAL JUSTICE -->
+    <section id="sec-part2" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">04｜第2部 19:54–21:14（80分間）周防正行監督との対談</span>
+        <h2>『それでも僕はやってない』から20年——証拠隠しと「99.9%有罪」のメカニズム</h2>
+        <p class="section-deck">
+          「高校の学級会やホームルームで黙っていられず発言し、家に帰って虚しくなる少年だった」と笑う周防監督。しかし2003年末のある新聞記事をきっかけに、日本の刑事裁判の現実へ足を踏み入れ、驚愕することになる。
+        </p>
+      </div>
+
+      <div class="split-editorial">
+        <div class="col-main">
+          <h3>発端は「物的証拠ゼロ」で有罪になる現実への衝撃</h3>
+          <p>
+            2003年の暮れ、朝日新聞に掲載された「痴漢事件で東京高裁100件無罪」という記事。そこには「痴漢事件の証拠は被害者証言だけでよく、裏付ける物的証拠がゼロでも有罪になる」という実態が書かれていた。
+          </p>
+          <p>
+            それまで冤罪を「人間が人間を裁く以上、避けがたい哲学的悲劇」程度に捉えていた周防監督は、「疑わしきは被告人の利益に」が機能していないのではないかという素朴な疑問から取材を開始。立教大学法学部の荒木教授（偶然にも母校・立教の相撲部顧問だった）を通じて「痴漢冤罪被害者ネットワーク」に出会い、2007年公開の映画『それでも僕はやってない』へと結実する。
+          </p>
+
+          <h3>なぜ検察は「無罪方向の証拠」を隠すのか</h3>
+          <p>
+            傍聴と取材で監督が最もショックを受けたのは、<strong>「裁判官はすべての証拠を見ているわけではなく、検察官が有罪立証のために選んだ一部しか見ていない」</strong>という事実だった。
+          </p>
+          <p>
+            監督は検察官の心理をこう分析する。彼らは司法試験を通った真面目な専門家であり、無実の人を陥れようとしているわけではない。しかし、「捜査の末にこいつが真犯人だと確信して起訴したのだから、裁判官が迷ってうっかり無罪を出したら困る」という職業的使命感が働く。彼らにとって本当の裁判は、弁護士も裁判官もいない<strong>「取調室での自白」の段階</strong>ですでに終わっているのだ。
+          </p>
+        </div>
+
+        <aside class="col-side">
+          <span class="section-label">構造図解｜戦前・戦後・現在の司法パラダイム</span>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            なぜ「検察官の一存」が法廷を支配できるのか。戦前の職権主義から戦後の当事者主義への移行で生じた構造的ギャップを切り替えて確認する。
+          </p>
+
+          <div class="btn-row" role="group" aria-label="司法構造の比較切替">
+            <button type="button" class="btn btn-tab" data-paradigm="0" aria-pressed="true" onclick="selectParadigm(0)">戦前（職権主義）</button>
+            <button type="button" class="btn btn-tab" data-paradigm="1" aria-pressed="false" onclick="selectParadigm(1)">戦後の理想（当事者主義）</button>
+            <button type="button" class="btn btn-tab" data-paradigm="2" aria-pressed="false" onclick="selectParadigm(2)">現実の運用と構造</button>
+          </div>
+
+          <div class="newsprint-panel" id="paradigm-box">
+            <span class="panel-tag" id="paradigm-tag">戦前｜職権主義の時代</span>
+            <h4 id="paradigm-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">全証拠は裁判所へ——だが裁判官が「訴追者」に</h4>
+            <p id="paradigm-body" style="font-size: 0.95rem;">
+              戦前は検察官が集めた証拠をすべて裁判所に提出していたため、見られない証拠はなかった。しかしその結果、裁判官は中立な審判ではなく「お前が犯人だな」と真犯人探しを行う訴追者（大岡越前・遠山の金さんの時代）と化してしまい、公平性が損なわれた。なお法壇の作りも裁判官と検察官が同じ高い位置におり、弁護士と被告人だけが低い場所に置かれていた。
+            </p>
+            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-column); font-size: 0.875rem; color: var(--on-surface-variant);" id="paradigm-note">
+              ポイント：戦後も裁判官不足から治安維持法で有罪を出していた戦前の裁判官がそのまま残り、人権を守る「青年法律家協会（青法協）」の熱意も次第に権力に潰されていった。
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SVG Data Visualization: Evidence Disclosure Gap -->
+      <figure class="chart-figure">
+        <figcaption class="chart-title">刑事裁判における「証拠開示制度」の適用実態（周防監督の指摘より）</figcaption>
+        <p class="chart-standfirst">
+          裁判員制度の導入に伴い、争点整理のために事前証拠開示を行う「公判前整理手続」が設けられたが、対象となるのは全刑事事件のごく一部に過ぎない。
+        </p>
+        <div class="chart-svg-wrap">
+          <svg viewBox="0 0 820 190" width="100%" height="190" role="img" aria-label="公判前整理手続が適用される裁判員裁判は約3パーセント、残り90パーセント以上は検察官の裁量に委ねられていることを示す横棒グラフ">
+            <!-- Grid baseline -->
+            <line x1="20" y1="30" x2="800" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="20" y1="130" x2="800" y2="130" stroke="var(--outline)" stroke-width="1"/>
+
+            <!-- Scale ticks -->
+            <text x="20" y="22" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">0%</text>
+            <text x="215" y="22" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">25%</text>
+            <text x="410" y="22" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">50%</text>
+            <text x="605" y="22" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">75%</text>
+            <text x="772" y="22" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">100%</text>
+
+            <!-- Stacked Bar: 3% (approx 24px out of 780px) vs 97% (756px) -->
+            <rect x="20" y="52" width="26" height="52" fill="var(--data-1)"/>
+            <rect x="46" y="52" width="754" height="52" fill="var(--data-context)"/>
+
+            <!-- Leader line and annotation for 3% -->
+            <line x1="33" y1="52" x2="33" y2="36" stroke="var(--data-1)" stroke-width="1.5"/>
+            <text x="44" y="42" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--data-1)">約3%：裁判員裁判（公判前整理手続により一定の証拠開示が可能）</text>
+
+            <!-- Direct label inside/under 90%+ bar -->
+            <text x="60" y="84" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">90%以上：通常の刑事裁判（証拠開示の範囲は実質的に検察官の「善意・裁量」頼み）</text>
+
+            <!-- Bottom comparison note -->
+            <text x="20" y="156" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">再審請求審で良心的な裁判官が「そんな証拠があるなら出して」と促して初めて検察から大量の証拠が出てくるケースも少なくない。</text>
+            <text x="20" y="176" font-family="var(--font-label)" font-weight="700" font-size="12" fill="var(--data-2)">注：有罪率99.9%は「公判維持できる（有罪が確実な）事件だけを起訴する」仕組みの結果でもある</text>
+          </svg>
+        </div>
+        <div class="chart-source">出典：2026年12月11日公演 第2部における周防正行監督の発言記録より作成</div>
+      </figure>
+
+      <!-- Bureaucracy inside Judiciary -->
+      <div class="broadsheet-table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">登場する主体・仕組み</th>
+              <th style="width: 38%;">表向きの建前・役割</th>
+              <th style="width: 38%;">対談で明かされた内実と力学</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>捜査検事と公判検事</strong></td>
+              <td>証拠に基づき法廷で有罪を立証する国家公務員（行政）。</td>
+              <td>東京など事件数の多い地域では分業制。公判検事は捜査検事から資料を預かり有罪を取らねば無能扱いされる。起訴・不起訴には必ず上司（重要事件は最高幹部）の決裁が必要。</td>
+            </tr>
+            <tr>
+              <td><strong>ヒラメ裁判官と定年制</strong></td>
+              <td>憲法を守る「人権の最後の砦」。独立して法に基づき裁く。</td>
+              <td>「成績は良いが自己主張しない」エリートを純粋培養する仕組み。最高裁判事は60代半ばで就任し70歳定年（任期約5年）のため、リベラルな判事が生まれても思想が根づかない。</td>
+            </tr>
+            <tr>
+              <td><strong>法制審議会と法務省</strong></td>
+              <td>有識者が集まり刑事訴訟法改正などを審議する諮問機関。</td>
+              <td>審議を仕切る法務省刑事局の官僚自身が「検察官」。委員も法務省に有利な意見を出す専門家ばかりが集められ、反対意見を述べるのは弁護士くらいという「検察の土俵」。</td>
+            </tr>
+            <tr>
+              <td><strong>検察審査会</strong></td>
+              <td>一般市民から選ばれ、検察の不起訴処分を審査する民主的装置。</td>
+              <td>政治家問題などで不起訴が相次ぐ中、起訴相当を出せる唯一の歯止め。ただし、審査会に提出される証拠資料そのものが公平に精査されているかは外部から検証しにくい。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: RETRIAL LAW -->
+    <section id="sec-retrial" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">05｜再審法改正の現在地と「3つの壁」</span>
+        <h2>なぜ戦後の改正から取り残され、成立した新法にも抜け道が残ったのか</h2>
+        <p class="section-deck">
+          「再審についての条文は、ほとんど手続きが書かれていなかった」。袴田事件（静岡地裁の第2次再審請求で再審開始・即時釈放を決定した村山浩昭元裁判官が弁護士へ転身し共闘）を経てようやく動いた再審法改正。しかし周防監督は、成立した枠組みになお残る3つの重大な欠陥を指摘する。
+        </p>
+      </div>
+
+      <p>
+        戦前にも再審制度はあったが、当時は「無罪になった者をやり直しで有罪にする」不利益再審も含まれていた。戦後の日本国憲法が「二重の危険」の禁止（同じ事件で二度国家権力と対峙させない人権保障）を定めたことで、再審は「本当は無実なのに有罪になった人」のためだけの救済制度へと生まれ変わった。
+      </p>
+      <p>
+        ところが、憲法制定に伴う刑事訴訟法改正の作業が時間切れとなり、「不利益再審だけ外して、あとは大正時代のまま置いておこう」と棚上げされた。以来、「新規明白な証拠」を求めても、裁判官が何日以内に三者協議を開くかという期限規定すらなく、3年の任期中に裁判官が「雑事件」として放置し続ければ何も進まない状態が放置されてきた。背景には、三審制の権威を守るための強固な<strong>「確定判決神話」</strong>がある。
+      </p>
+
+      <div class="flaw-card-grid">
+        <div class="flaw-col">
+          <span class="tag">問題点 01｜証拠開示の範囲</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">「関連するか」を誰が決めるのか</h3>
+          <p style="font-size: 0.95rem;">
+            本来は再審事件なのだから全証拠を開示すべきだが、新法では「弁護側の請求主張に関連する証拠」を裁判所へ出し、裁判官が必要と判断したものを法廷に出す仕組みにとどまった。袴田事件ではDNA鑑定だけでなく「味噌漬けの衣類」が決定打となったように、何が関連証拠かを見極める前に、そもそも<strong>「関連する証拠はない」と選別して出すのは検察官自身</strong>である。
+          </p>
+          <div class="flaw-status">残された課題：検察官の「一存」が温存された</div>
+        </div>
+
+        <div class="flaw-col">
+          <span class="tag">問題点 02｜検察官抗告の禁止</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">原則禁止に差し込まれた「例外」</h3>
+          <p style="font-size: 0.95rem;">
+            一度再審開始決定が出たにもかかわらず、検察が抗告して袴田さんを長年拘束し続けた反省から、検察官の不服申し立ては「原則禁止」とされた。しかし、そこに<strong>「明らかに正義に反する判断の場合は抗告できる」という例外規定</strong>が無理やり入れられた。そして「それが明らかに不正義か」を主張し判断するのもまた検察官なのだ。
+          </p>
+          <div class="flaw-status">残された課題：「例外」の基準が検察側に委ねられた</div>
+        </div>
+
+        <div class="flaw-col">
+          <span class="tag">問題点 03｜立法ルートの限界</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">閣法ではなく「議員立法」しか道はない</h3>
+          <p style="font-size: 0.95rem;">
+            刑事訴訟法はこれまで法務大臣が法制審議会に諮問し、内閣が提出する「閣法」でしか変わってこなかった。しかし法制審は検察官の土俵である。周防監督は当初から国会議員に働きかけ、超党派議連はピーク時に過半数を超える勢いを見せた。「そのまま議員立法で通せていれば、根本から変えられたはずだ」と悔しさを滲ませる。
+          </p>
+          <div class="flaw-status">残された課題：官僚主導（閣法）の壁の突破</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CITIZEN SURVIVAL & ACTION -->
+    <section id="sec-action" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">06｜質疑応答と「私たちにできること」</span>
+        <h2>もし明日あなたが容疑者にされたら——市民が持つべき知恵と批判精神</h2>
+        <p class="section-deck">
+          対談の終盤、会場のプロジェクトメンバーから「25年前、高校の社会科の先生から『警察には絶対にアリバイを話すな』と教わったが、今もそうすべきか」という切実な質問が飛んだ。
+        </p>
+      </div>
+
+      <!-- Interactive Dilemma Card -->
+      <div class="newsprint-panel-strong" style="margin-bottom: var(--space-xl);">
+        <span class="panel-tag">体験シミュレーション｜もし警察に犯人・参考人として聴取されたら</span>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">
+          警察に「その日どこにいたか」を問われたとき、あなたはどう振る舞うべきか？
+        </h3>
+        <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+          無実であることに自信があるほど「誠実に説明すれば誤解は解ける」と考えがちだ。2つの対応を選び、周防監督が語った実例を確認する。
+        </p>
+
+        <div class="dilemma-options" role="group" aria-label="取り調べ対応の選択">
+          <button type="button" class="dilemma-btn" data-dilemma="0" aria-pressed="false" onclick="selectDilemma(0)">
+            <span class="case-num">選択肢 A</span>
+            <strong>記憶を辿り、知り合いと会っていたことなどアリバイを正直に説明する</strong>
+          </button>
+          <button type="button" class="dilemma-btn" data-dilemma="1" aria-pressed="false" onclick="selectDilemma(1)">
+            <span class="case-num">選択肢 B</span>
+            <strong>刑事弁護に強い弁護士と接見するまで、一切を話さず「黙秘権」を貫く</strong>
+          </button>
+        </div>
+
+        <div class="dilemma-result" id="dilemma-result">
+          <p style="color: var(--on-surface-variant); font-size: 0.95rem;">
+            上の選択肢をクリックすると、周防監督が紹介した「布川事件・桜井昌司さんの教訓」と黙秘権の本来の意味が表示されます。
+          </p>
+        </div>
+      </div>
+
+      <div class="split-editorial">
+        <div class="col-main">
+          <h3>街のひとりひとりが踏みとどまる3つの視点</h3>
+          <ul class="action-list">
+            <li>
+              <span class="action-num">01</span>
+              <div>
+                <strong>逮捕報道で「悪い奴が捕まってよかった」と思わない</strong>
+                <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                  警察や検察は有罪推定で人を捕まえるが、裁判官と市民は「無罪推定」に立たねばならない。車椅子で釈放された角川氏（文字起こし表記：門川継彦氏）の映像を見て「もっと閉じ込めておけ」と溜飲を下げるのではなく、「長期勾留は懲らしめのためにあるのではない」と立ち止まる批判精神が人権の基礎になる。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="action-num">02</span>
+              <div>
+                <strong>「1人の声」を「数」に変えて行政のノートに刻む</strong>
+                <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                  杉並区役所の窓口でも、法務省の審議会でも、担当者は「複数の人が同じ声を上げているか」を数えている。選挙に行くこと、署名に参加すること、あるいは区役所の窓口へ実際に足を運ぶことが、「放っておけない空気」を作る。
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="action-num">03</span>
+              <div>
+                <strong>芸術家も生活者も、「我慢できない」を言葉にする</strong>
+                <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                  国会前デモへのネット参加を巡り「映画監督がなぜ」と言われても、周防監督は「こんな嫌な国になってほしくない。この国に誇りを持ちたい。肩書きが力になるなら、物を言うために監督になったのかもしれない」と語った。清水の「まずは1人の人間としてやる」という呼びかけと共鳴する一幕だった。
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="col-side">
+          <div class="newsprint-panel">
+            <span class="panel-tag">会場告知｜まちかどプロジェクト（杉並区）</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">年内の関連イベント予定</h3>
+            <p style="font-size: 0.9375rem;">
+              公演の最後には、清水宏らが杉並区で立ち上げた「まちかどプロジェクト」による2つの無料公開イベントが告知された。
+            </p>
+            <div style="border-top: var(--rule-column); padding-top: var(--space-md); margin-top: var(--space-md);">
+              <span class="case-num">2026年12月16日</span>
+              <h4 style="margin-top: var(--space-xs);">杉並第一小学校移転問題 市民トーク</h4>
+              <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                会場：阿佐谷地域区民センター（入場無料・予約不要）。問題を追い続ける市民から話を聞き、疑問を共有する場。
+              </p>
+            </div>
+            <div style="border-top: var(--rule-column); padding-top: var(--space-md); margin-top: var(--space-md);">
+              <span class="case-num">2026年12月18日</span>
+              <h4 style="margin-top: var(--space-xs);">杉並演劇サミット</h4>
+              <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                会場：杉並産業商工会館（入場無料）。ゲスト：本多劇場の本多眞一郎氏ほか。立場を超えて演劇の現在地を語り合う会。
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="footer-colophon">
+      <div>
+        <strong style="color: var(--on-surface);">本特集記事の出典・構成について</strong>
+        <p style="margin-top: var(--space-xs);">
+          本サイトは、2026年12月11日開催『スタンダップコメディ政治疑問大放談 Vol.1』（主催：合同会社清水宏／公演情報：シアチケ）における第1部『行政と社会問題に関する対談』および第2部『マイナンバーカード制度と冤罪問題に関する議論』（各Notta.ai文字起こし記録）の全編文脈に基づき編集・構成したものです。自動音声認識による固有名詞・専門用語の誤変換箇所は、発言の趣旨および文脈に沿って整理しています。
+        </p>
+      </div>
+      <div>
+        <strong style="color: var(--on-surface);">記録データ概要</strong>
+        <p style="margin-top: var(--space-xs);">
+          第1部（清水宏ソロ）：19:00〜19:48（48分）<br>
+          第2部（周防正行監督との対談）：19:54〜21:14（80分）<br>
+          テーマ：「行政と私たち」／ 政治疑問大放談シリーズ第1回
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Data arrays using backtick template literals for safe escaping
+    const arcData = [
+      {
+        tag: `第1部 19:00〜19:05`,
+        heading: `日常では使わない「行政」という言葉が立ち現れる瞬間`,
+        body: `中華料理屋で酒を飲みながら「政治が」とは言うが、「行政は」とは言わない。何かがおかしいと思って抗議に出向いたとき、目の前に立ちはだかる壁として初めて「行政」という言葉が生まれる——。清水は三権分立における立法（国会）・司法（裁判所）に比べ、憲法上の記述が少なく「その他いろいろ」として強大な力を持つ行政の輪郭を描き出した。`,
+        link: `ここで提示された「立法でも司法でもない巨大な行政権力」という視点は、後半で周防監督が明かす「検察庁もまた司法ではなく行政機関（法務省所管の国家公務員）である」という指摘と直結する。`
+      },
+      {
+        tag: `第1部 19:05〜19:16`,
+        heading: `お上は直接言わない。「取引先」を通じたマイナンバー圧力`,
+        body: `「劇団の意地」としてマイナンバー制度に乗らないつもりだった清水に、「入らなければギャラを払えない」と迫ってきたのは政府ではなく大手芸能事務所やテレビ局だった。区役所窓口で名前を呼ばれても「無音で返事をする」というささやかな抵抗エピソードに、観客からは笑いと共感が起きる。`,
+        link: `第2部冒頭（19:54）で周防監督が即座に反応。「マイナンバーは住民票があれば全員に割り振られている。私が持っていないのは『マイナンバーカード』です」と制度の本質を正確に補足した。`
+      },
+      {
+        tag: `第1部 19:16〜19:48`,
+        heading: `神奈川県「うーん会議」から大阪万博「幽霊船」、杉並区役所まで`,
+        body: `3ヶ月間何も進まない神奈川県の会議、大阪万博・IR担当者が語った「この建物の中に全貌を把握している人間はおりません」という衝撃の証言、そして杉並区役所で出会った誠実な職員の「1人では動かないが、多くの人が窓口に来れば空気は変わる」という言葉。清水は「行政も人間が動かしているからこそ希望がある」と前半を締めくくった。`,
+        link: `杉並区役所の職員が語った「多数の声が窓口に集まると上の人間が放っておけなくなる」という経験則は、第2部で周防監督が明かす法制審議会での「役人の数の数え方」と完全に一致する。`
+      },
+      {
+        tag: `第2部 19:54〜20:06`,
+        heading: `周防監督登場——「役人はノートで賛同者の数を数えている」`,
+        body: `10分間の休憩後、周防正行監督が登場。第1部の話を受け、法制審議会特別部会で村木厚子氏から受けた助言を紹介した。「同じ意見の人がいたら必ず『賛成です』と言ってください。数えています」。5人の有識者がまとまって意見書を出したことで「3年後の見直し」を勝ち取った実体験から、署名や市民の声の重要性を訴えた。`,
+        link: `「お上は変わらない」と諦めるのではなく、行政の意思決定ルール（数のカウントと中間取りまとめ）を知った上で対抗する——第1部の問いに対する実践的な回答が示された。`
+      },
+      {
+        tag: `第2部 20:06〜20:35`,
+        heading: `映画『それでも僕はやってない』の原点と、隠される証拠`,
+        body: `2003年末の「東京高裁・痴漢事件100件無罪」の記事に衝撃を受け取材を始めた周防監督。法廷では検察官が「有罪立証に必要な証拠」しか開示せず、無罪方向の証拠を隠している実態を知る。彼らにとって裁判は「取調室」ですでに終わっており、有罪確実な事件しか起訴しないため有罪率99.9%が生まれる。`,
+        link: `第1部で描かれた「一度動き出したら止まらない組織の論理」が、刑事司法の現場では「間違えたと認めたくない検察のメンツ」と「確定判決神話」としてより深刻な形で現れている。`
+      },
+      {
+        tag: `第2部 20:35〜21:14`,
+        heading: `再審法改正に残る3つの抜け道と、市民ができる抵抗`,
+        body: `袴田事件の村山浩昭元裁判官らと取り組んできた再審法改正。しかし法制審議会を仕切る法務省刑事局の役人は検察官であり、新法にも「関連証拠の選別権」や「抗告禁止の例外」が残された。質疑応答では「疑われたら弁護士と会うまで完全黙秘」の鉄則や、逮捕報道を鵜呑みにしない批判精神、12月16日・18日の杉並区の市民イベントが案内され閉幕した。`,
+        link: `前半の「笑いながら行政を問い直す姿勢」と後半の「司法の壁を直視する覚悟」が合流し、「我慢できないことを言葉にし、まず1人の人間として動く」という結論へ着地した。`
+      }
+    ];
+
+    const caseData = [
+      {
+        tag: `CASE 01｜国・マイナンバー制度`,
+        title: `政府は直接言わない。「ギャラが払えない」は仕事先からやって来る`,
+        summary: `「マイナンバーなんかにやすやすと入ってたまるか」と劇団の意地を張っていた清水のもとに、ある日大手芸能事務所やテレビ局から通告が届く。「申し訳ないが、マイナンバーに入っていただけなければギャラが払えない」。お上から直接命令せず、民間・取引先に言わせる巧妙な包囲網に屈し、妻と2人で区役所へ向かう。窓口の職員に迷惑をかけないよう、名前を呼ばれても声を出さず“無音で返事をする”のが精一杯の抗議だった。`,
+        mechanism: `国が直接強制するのではなく、発注元・支払元（大手メディアや芸能プロダクション）を通じて事実上の義務化を迫る「間接的同調圧力」。`,
+        hook: `この話題を受け、第2部冒頭で周防監督が「マイナンバーとマイナンバーカードは別物」と法制度の正確な前提を補足することになる。`,
+        quote: `「上から来ないのよ。『入りなさい』というのはお得意先から来るんです。自分から言わないで誰かに言わす——これが日本の行政のやり口なんです」`
+      },
+      {
+        tag: `CASE 02｜神奈川県「マグカルナイト」`,
+        title: `誰も責任を取りたくないから、3ヶ月間「うーん」と悩み続ける会議`,
+        summary: `神奈川県知事とラサール石井氏の先輩後輩の縁（早稲田ミュージカル研究会）で急遽決まった県事業「マグカルナイト」へのスタンダップコメディ参入。現場は大慌てになり、清水が代表として毎週横浜の会議に呼ばれたが、3ヶ月経っても何も決まらない。案を出しても役人たちは深刻な顔で「うーん、知事の顔も立てたいし、状況も進めたいし…」と繰り返すだけ。2ヶ月目に清水は気づく——これは「事態を前にも後ろにも進めないための会議」なのだと。`,
+        mechanism: `前例や上層部の顔色を伺い、「どちらも選ばないこと」で半年を費やす官僚組織の停滞力学。清水はこの経験から「森友・加計問題で官僚が勝手に忖度したという説明は嘘だ。役人は決まった後に乗っかるだけ」と確信した。`,
+        hook: `第2部で語られる「裁判官が3年の任期中、再審請求を『雑事件』として先送りして置いていける」構造とも響き合う。`,
+        quote: `「2ヶ月ぐらい経って分かったんです。この『うーん』には中身がない。ただ『うーん』って言っているだけの会をやってるんだ」`
+      },
+      {
+        tag: `CASE 03｜大阪市庁舎・大阪府庁（万博・IR）`,
+        title: `発案者が去った後も骸骨のように漕ぎ続ける「キャプテン不在の幽霊船」`,
+        summary: `開幕300日を切ってもパビリオンが建たない報道を受け、ライブのついでに大阪へ延泊して単独取材へ。ギリシャ悲劇のような階段を持つ大阪市庁舎で対応した職員は「朝来たら『万博やれ』と言われてそのまま来ている」と語り、さらに案内された大阪府庁・IR推進委員会の通路では「お答えする立場にございません」の連発。挙句の果てに「この建物の委員会の中に、全貌を把握している人間はおりません」という答えが返ってきた。`,
+        mechanism: `松井市長・橋下徹氏・堺屋太一氏が寿司を食べながら決めたとされる巨大事業が、発案者の引退・死去後も「ここまで来たらやめられない」という慣性だけで動き続ける構造（東京五輪と同型）。`,
+        hook: `「誰も全体を見渡せず、決まったレールだけを止まれずに走り続ける」という病は、検察の起訴維持や確定判決神話と同根である。`,
+        quote: `「誰もキャプテンがいない幽霊船を、誰にも支持されていないのに、ただ骸骨のように漕ぎ続けているのが万博なんだと思いました」`
+      },
+      {
+        tag: `CASE 04｜杉並区役所（介護相談員制度）`,
+        title: `「誰が決めた？」の果てに出会った誠実な職員——「選挙に行ってシステムを」`,
+        summary: `愛知県春日井市で介護相談員をしていた母が、上京先の杉並区でも続けようとしたところ「仕組みがない」「記録にない」と門前払い。納得できない清水が窓口で「そもそも導入しないと決断した人は誰か」と食い下がると、課長の印鑑、連判、最終的には区長（＝システム）という答えが返る。しかしその担当職員は誠実だった。「お客様が問うているのは『杉並区とは何か』という話です。職員の立場を離れて申し上げれば、選挙に行って納得できるシステムを作るしかない。そして1人ではなく多くの人が窓口に来れば、上の人間も『放っておけない』空気になります」と語った。`,
+        mechanism: `個人の決裁ではなく「連判とシステム」が責任を希薄化する一方で、窓口に集まる市民の「数」と「選挙」が行政の空気を動かすトリガーになり得る。`,
+        hook: `「1人の意見では動かないが、多くの人の声は数を数えられて空気を変える」——第2部の周防監督の言葉へと完璧にバトンが渡される。`,
+        quote: `「100人？200人？数字はお答えできないんです。ただ、かなり多くの方が窓口に来ていることが共有されると、全体が動く道筋につながっていきます」`
+      }
+    ];
+
+    const paradigmData = [
+      {
+        tag: `戦前｜職権主義の時代`,
+        title: `全証拠は裁判所へ——だが裁判官が「訴追者」に`,
+        body: `戦前は検察官が集めた証拠をすべて裁判所に提出していたため、見られない証拠はなかった。しかしその結果、裁判官は中立な審判ではなく「お前が犯人だな」と真犯人探しを行う訴追者（大岡越前・遠山の金さんの時代）と化してしまい、公平性が損なわれた。なお法壇の作りも裁判官と検察官が同じ高い位置におり、弁護士と被告人だけが低い場所に置かれていた。`,
+        note: `ポイント：戦後も裁判官不足から治安維持法で有罪を出していた戦前の裁判官がそのまま残り、人権を守る「青年法律家協会（青法協）」の熱意も次第に権力に潰されていった。`
+      },
+      {
+        tag: `戦後の理想｜当事者主義`,
+        title: `裁判官は「中立のレフリー」へ——しかし捜査権の非対称が残った`,
+        body: `戦後、検察官が有罪立証を行い、弁護側が反証し、そのどちらに理があるかを裁判官がレフリーとして判断する「当事者主義」が導入された。ところが、強制力を伴う公的な証拠収集権を持つのは警察・検察だけであり、弁護士には公的な捜査権がない。そのため、法廷に出される証拠の入り口を検察官が握り続けることになった。`,
+        note: `ポイント：ドラマ『虎に翼』でも描かれた法壇の高さの違いが示す通り、歴史的に「裁判官と検察官は職場の仲間」という意識が根強く残った。`
+      },
+      {
+        tag: `現在の運用実態｜「取調室が本物の裁判」`,
+        title: `無罪方向の証拠を隠し、勝てる事件だけ起訴する「99.9%」`,
+        body: `検察官は逮捕・取り調べの段階で自分たちなりの「裁判」を完結させている。「こいつが真犯人だ」と確信して起訴するため、無罪が出れば自分たちの裁判が間違いだったことになる。そのため公判維持できない（勝てない）事件は起訴せず、起訴した事件では裁判官が迷って無罪を出さないよう、有利な証拠だけを出す構造が長年続いてきた。`,
+        note: `ポイント：公判前整理手続で開示が進んだのは裁判員裁判（約3%）のみ。9割以上は今も検察官の裁量に委ねられている。`
+      }
+    ];
+
+    const dilemmaData = [
+      {
+        heading: `選択肢Aを選んだ場合：善意の協力が「アリバイ潰し」の武器に変えられる`,
+        body: `「警察に嘘をつく人はいないだろう、正直に言えば分かってもらえるはずだ」——。そう信じて記憶を辿り、「もしかしたらあの日、知り合いのバーに行っていたかも」と話した人物がいる。布川事件で再審無罪と国家賠償訴訟を勝ち取った故・桜井昌司さんだ。ところが数日後、刑事はそのバーを調べ上げ、「違う日だったんじゃないのか」とアリバイを潰して有罪立証の材料へとねじ曲げた。`,
+        lesson: `周防監督の結論：「警察・検察は逮捕した時点でその人を真犯人だと見なしています。すべての情報を有罪立証に結びつけようとするため、犯人であるかどうかにかかわらず、弁護士と接見する前は絶対に黙秘を通すべきです。」`
+      },
+      {
+        heading: `選択肢Bを選んだ場合：「黙秘権」は、無実の人を守るためにある基本的人権`,
+        body: `「もし自分が犯人だとしても、いや無実ならなおさら、勾留まで黙秘し、自分の弁護士にだけ証拠やアリバイを伝えよ」。25年前に質問者の高校教師が教えたこの鉄則を、周防監督は「本当に素晴らしい先生。当たり前のことです」と全面的に肯定した。余計な事件まで背負わされる危険を防ぐためにも、参考人であれ被疑者であれ、まずは「刑事弁護をよくやっている弁護士」に相談することが不可欠となる。`,
+        lesson: `清水宏の補足：「黙秘権を行使するというのは、『罪を隠す』ことではなく、『国家権力からとっちめられない』という人権の基本ルールそのものへの信頼なのです。」`
+      }
+    ];
+
+    function selectArc(idx) {
+      const item = arcData[idx];
+      if (!item) return;
+      const btns = document.querySelectorAll('.arc-step-btn');
+      btns.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      const tag = document.getElementById('arc-detail-tag');
+      const heading = document.getElementById('arc-detail-heading');
+      const body = document.getElementById('arc-detail-body');
+      const link = document.getElementById('arc-detail-link');
+      if (tag) tag.textContent = item.tag;
+      if (heading) heading.textContent = item.heading;
+      if (body) body.textContent = item.body;
+      if (link) link.textContent = item.link;
+    }
+
+    function selectCase(idx) {
+      const item = caseData[idx];
+      if (!item) return;
+      const btns = document.querySelectorAll('.case-selector-btn');
+      btns.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      const tag = document.getElementById('case-detail-tag');
+      const title = document.getElementById('case-detail-title');
+      const summary = document.getElementById('case-detail-summary');
+      const mechanism = document.getElementById('case-detail-mechanism');
+      const hook = document.getElementById('case-detail-hook');
+      const quote = document.getElementById('case-detail-quote');
+      if (tag) tag.textContent = item.tag;
+      if (title) title.textContent = item.title;
+      if (summary) summary.textContent = item.summary;
+      if (mechanism) mechanism.textContent = item.mechanism;
+      if (hook) hook.textContent = item.hook;
+      if (quote) quote.textContent = item.quote;
+    }
+
+    function selectParadigm(idx) {
+      const item = paradigmData[idx];
+      if (!item) return;
+      const btns = document.querySelectorAll('[data-paradigm]');
+      btns.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      const tag = document.getElementById('paradigm-tag');
+      const title = document.getElementById('paradigm-title');
+      const body = document.getElementById('paradigm-body');
+      const note = document.getElementById('paradigm-note');
+      if (tag) tag.textContent = item.tag;
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+      if (note) note.textContent = item.note;
+    }
+
+    function selectDilemma(idx) {
+      const item = dilemmaData[idx];
+      if (!item) return;
+      const btns = document.querySelectorAll('.dilemma-btn');
+      btns.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      const res = document.getElementById('dilemma-result');
+      if (!res) return;
+      res.innerHTML = '';
+      const h = document.createElement('h4');
+      h.style.marginBottom = 'var(--space-xs)';
+      h.style.color = idx === 1 ? 'var(--positive)' : 'var(--primary)';
+      h.textContent = item.heading;
+      const p1 = document.createElement('p');
+      p1.style.fontSize = '0.95rem';
+      p1.textContent = item.body;
+      const p2 = document.createElement('p');
+      p2.style.fontSize = '0.95rem';
+      p2.style.fontWeight = '700';
+      p2.style.marginBottom = '0';
+      p2.textContent = item.lesson;
+      res.appendChild(h);
+      res.appendChild(p1);
+      res.appendChild(p2);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Reveal sections once on scroll
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function(el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function(el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Active TOC highlight on scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.toc-btn[data-nav]');
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const navObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function(link) {
+                if (link.getAttribute('data-nav') === id) {
+                  link.classList.add('is-active');
+                } else {
+                  link.classList.remove('is-active');
+                }
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(function(sec) {
+          navObserver.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
